@@ -17,7 +17,7 @@
 	<PropertyGroup Label="Package">
 		<PackageId>Com.Mauimazing.SignInWithGoogle</PackageId>
 		<!-- Managed by release-please. Do not edit by hand. -->
-		<VersionPrefix>0.0.0</VersionPrefix> <!-- x-release-please-version -->
+		<VersionPrefix>0.1.0</VersionPrefix> <!-- x-release-please-version -->
 		<Title>Mauimazing.SignInWithGoogle</Title>
 		<Description>Sign in with Google for .NET MAUI without Firebase: the Google sign-in sheet on Android through Credential Manager. IGoogleSignIn API with dependency injection support.</Description>
 		<PackageTags>maui;dotnet-maui;sign-in-with-google;google-sign-in;sign-in;authentication;social-login;credential-manager;google-play-services;ios;android;windows;maccatalyst;mauimazing</PackageTags>
