@@ -28,11 +28,17 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<!-- Microsoft's bindings for Credential Manager and for Google's ID token credential, which Sign in with Google uses. -->
+		<PackageReference Include="Xamarin.AndroidX.Credentials" />
+		<PackageReference Include="Xamarin.GoogleAndroid.Libraries.Identity.GoogleId" />
+		<!-- Lets Credential Manager work through Google Play services on Android 13 and earlier. The plugin calls no API of it. -->
+		<PackageReference Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" />
 		<!-- Microsoft's binding for the Google Play services availability check. -->
 		<PackageReference Include="Xamarin.GooglePlayServices.Basement" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<Using Include="Microsoft.Maui.ApplicationModel" />
 		<Using Include="Microsoft.Maui.Hosting" />
 	</ItemGroup>
 

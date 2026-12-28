@@ -11,10 +11,15 @@
 	</ItemGroup>
 
 	<!--
-		The newest version that restores next to .NET MAUI 10, which pins AndroidX Fragment 1.8.8 and Lifecycle 2.9.2.
-		Later versions need newer AndroidX packages and fail with NU1107 and NU1608.
+		The newest versions that restore next to .NET MAUI 10, which pins AndroidX Fragment 1.8.8 and Lifecycle 2.9.2.
+		Later versions need newer AndroidX packages and fail with NU1107, NU1605 and NU1608.
+		The Google ID binding uses its old package ID (Xamarin.GoogleAndroid...), because every version under the new ID
+		(Xamarin.Google.Android...) needs newer AndroidX packages too.
 	-->
 	<ItemGroup Label="Android">
+		<PackageVersion Include="Xamarin.AndroidX.Credentials" Version="1.5.0.3" />
+		<PackageVersion Include="Xamarin.AndroidX.Credentials.PlayServicesAuth" Version="1.5.0.3" />
+		<PackageVersion Include="Xamarin.GoogleAndroid.Libraries.Identity.GoogleId" Version="1.1.0.11" />
 		<PackageVersion Include="Xamarin.GooglePlayServices.Basement" Version="118.7.1.1" />
 	</ItemGroup>
 

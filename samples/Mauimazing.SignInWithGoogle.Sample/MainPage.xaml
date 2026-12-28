@@ -86,6 +86,47 @@
 
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="Sign in with Google" Style="{StaticResource CardTitle}" />
+                        <Label Text="Shows the sign-in sheet of Google with the Google Accounts on the device. It calls googleSignIn.SignInAsync(options)." Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+
+                    <Button Text="Sign in with Google" Command="{Binding SignInCommand}" />
+
+                    <Grid ColumnDefinitions="Auto,*">
+                        <ActivityIndicator IsRunning="{Binding IsSigningIn}"
+                                           IsVisible="{Binding IsSigningIn}"
+                                           WidthRequest="20"
+                                           HeightRequest="20"
+                                           Margin="0,0,12,0" />
+                        <Label Grid.Column="1" Text="{Binding SignInStatus}" VerticalOptions="Center" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                          ColumnSpacing="16"
+                          RowSpacing="10"
+                          IsVisible="{Binding HasResult}">
+                        <Label Text="Email" Style="{StaticResource RowName}" />
+                        <Label Grid.Column="1" Text="{Binding Email}" Style="{StaticResource RowValue}" LineBreakMode="MiddleTruncation" />
+
+                        <Label Grid.Row="1" Text="Display name" Style="{StaticResource RowName}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding DisplayName}" Style="{StaticResource RowValue}" />
+
+                        <Label Grid.Row="2" Text="Given and family name" Style="{StaticResource RowName}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding UserName}" Style="{StaticResource RowValue}" />
+
+                        <Label Grid.Row="3" Text="Profile picture" Style="{StaticResource RowName}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding ProfilePicture}" Style="{StaticResource RowValue}" LineBreakMode="MiddleTruncation" />
+
+                        <Label Grid.Row="4" Text="ID token" Style="{StaticResource RowName}" />
+                        <Label Grid.Row="4" Grid.Column="1" Text="{Binding IdToken}" Style="{StaticResource RowValue}" LineBreakMode="TailTruncation" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="16">
                     <Label Text="API" Style="{StaticResource CardTitle}" />
 
                     <VerticalStackLayout Spacing="2">
