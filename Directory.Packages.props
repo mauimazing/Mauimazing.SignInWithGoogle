@@ -1,0 +1,25 @@
+<Project>
+
+	<PropertyGroup>
+		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	</PropertyGroup>
+
+	<ItemGroup Label=".NET MAUI">
+		<PackageVersion Include="Microsoft.Maui.Core" Version="10.0.0" />
+		<PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.120" />
+		<PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.14" />
+	</ItemGroup>
+
+	<!--
+		The newest version that restores next to .NET MAUI 10, which pins AndroidX Fragment 1.8.8 and Lifecycle 2.9.2.
+		Later versions need newer AndroidX packages and fail with NU1107 and NU1608.
+	-->
+	<ItemGroup Label="Android">
+		<PackageVersion Include="Xamarin.GooglePlayServices.Basement" Version="118.7.1.1" />
+	</ItemGroup>
+
+	<ItemGroup Label="Testing">
+		<PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.2" />
+	</ItemGroup>
+
+</Project>
